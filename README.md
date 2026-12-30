@@ -1,7 +1,7 @@
 <div align="center">
 
 <p align="center">
-  <img src="assets/logo/readme.png" alt="Arista DNS Hub" width="700">
+  <img src="assets/logo/icon.png" alt="Arista DNS Hub" width="700">
 </p>
 
 # Arista DNS Hub
