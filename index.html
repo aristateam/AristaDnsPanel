@@ -1,113 +1,178 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d18">
+    <meta name="description" content="Arista DNS Hub — Explore, search and access public DNS resolvers.">
     <title>Arista DNS Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="background-container"></div>
-    
-    <header>
-        <div class="header-content">
-            <div class="logo-section">
-                <img src="assets/logo.png" alt="Arista Logo" class="logo-icon">
-                <h1>Arista DNS Hub</h1>
-            </div>
-            <div class="stats-section">
-                <span class="stat-item" id="totalDns">0</span>
-                <span class="stat-divider">|</span>
-                <span class="stat-item">Last Updated: <span id="lastUpdated">Loading...</span></span>
-            </div>
-            <div class="search-section">
-                <input type="text" id="searchInput" placeholder="Search DNS, Provider, Category..." aria-label="Search DNS">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="ambient ambient-three"></div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="#" aria-label="Arista DNS Hub">
+                <img src="assets/logo.png" alt="Arista" class="brand-logo">
+                <span class="brand-copy">
+                    <strong>ARISTA<span>DNS</span></strong>
+                    <small data-i18n="brandSubtitle">مرجع هوشمند DNS</small>
+                </span>
+            </a>
+
+            <div class="header-actions">
+                <div class="live-indicator"><span class="live-dot"></span><span data-i18n="liveData">داده‌های زنده</span></div>
+                <button id="languageToggle" class="language-toggle" type="button" aria-label="Switch language">
+                    <span class="language-icon">文</span>
+                    <span id="languageLabel">EN</span>
+                </button>
             </div>
         </div>
     </header>
-    
-    <main>
-        <div class="dashboard">
-            <div class="dashboard-grid">
-                <div class="dashboard-item">
-                    <span class="dashboard-label">Total</span>
-                    <span class="dashboard-value" id="dashTotal">0</span>
+
+    <main class="page-shell">
+        <section class="hero">
+            <div class="hero-copy">
+                <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="eyebrow">مرکز دسترسی به DNSهای عمومی</span></div>
+                <h1><span data-i18n="heroTitle">دنیای DNS،</span> <em data-i18n="heroAccent">یک‌جا و در دسترس</em></h1>
+                <p data-i18n="heroDescription">جست‌وجو، بررسی و دریافت سریع سرویس‌های DNS عمومی با فیلترهای دقیق و اطلاعات به‌روز.</p>
+            </div>
+            <div class="hero-orbit" aria-hidden="true">
+                <div class="orbit orbit-outer"></div>
+                <div class="orbit orbit-inner"></div>
+                <div class="orbit-core"><span>DNS</span><i></i></div>
+                <span class="orbit-node node-one">DoH</span>
+                <span class="orbit-node node-two">DoT</span>
+                <span class="orbit-node node-three">IP</span>
+            </div>
+        </section>
+
+        <section class="overview-panel glass-panel" aria-label="DNS overview">
+            <div class="overview-heading">
+                <div>
+                    <span class="section-kicker" data-i18n="overviewKicker">نمای کلی</span>
+                    <h2 data-i18n="overviewTitle">آمار پایگاه داده</h2>
                 </div>
-                <div class="dashboard-item">
-                    <span class="dashboard-label">IPv4</span>
-                    <span class="dashboard-value" id="dashIPv4">0</span>
+                <div class="updated-label"><span class="updated-dot"></span><span data-i18n="lastUpdated">آخرین بروزرسانی</span><strong id="lastUpdated">—</strong></div>
+            </div>
+            <div class="stats-grid">
+                <article class="stat-card stat-total">
+                    <span class="stat-icon">◎</span><span class="stat-label" data-i18n="statTotal">مجموع DNSها</span>
+                    <strong class="stat-number" id="dashTotal">0</strong><span class="stat-foot" data-i18n="statTotalFoot">رکورد در پایگاه داده</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon">⌁</span><span class="stat-label">IPv4</span>
+                    <strong class="stat-number" id="dashIPv4">0</strong><span class="stat-foot" data-i18n="statIpFoot">آدرس ثبت‌شده</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon">⌘</span><span class="stat-label">IPv6</span>
+                    <strong class="stat-number" id="dashIPv6">0</strong><span class="stat-foot" data-i18n="statIpFoot">آدرس ثبت‌شده</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon">↗</span><span class="stat-label">DNS over HTTPS</span>
+                    <strong class="stat-number" id="dashDoH">0</strong><span class="stat-foot">DoH</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon">⇄</span><span class="stat-label">DNS over TLS</span>
+                    <strong class="stat-number" id="dashDoT">0</strong><span class="stat-foot">DoT</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon">◈</span><span class="stat-label">DNSCrypt</span>
+                    <strong class="stat-number" id="dashDNSCrypt">0</strong><span class="stat-foot">DNSCrypt</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon">✳</span><span class="stat-label" data-i18n="statAdBlock">مسدودسازی تبلیغات</span>
+                    <strong class="stat-number" id="dashAdBlock">0</strong><span class="stat-foot" data-i18n="statFilteredFoot">DNS فیلترشده</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon">⬡</span><span class="stat-label" data-i18n="statFamily">خانوادگی</span>
+                    <strong class="stat-number" id="dashFamily">0</strong><span class="stat-foot" data-i18n="statFilteredFoot">DNS فیلترشده</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon">⛨</span><span class="stat-label" data-i18n="statSecurity">امنیتی</span>
+                    <strong class="stat-number" id="dashSecurity">0</strong><span class="stat-foot" data-i18n="statFilteredFoot">DNS فیلترشده</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="directory-section">
+            <div class="directory-heading">
+                <div>
+                    <span class="section-kicker" data-i18n="directoryKicker">فهرست سرویس‌ها</span>
+                    <h2 data-i18n="directoryTitle">DNS موردنظرت را پیدا کن</h2>
+                    <p data-i18n="directoryDescription">از جست‌وجو یا فیلترها برای محدود کردن نتایج استفاده کن.</p>
                 </div>
-                <div class="dashboard-item">
-                    <span class="dashboard-label">IPv6</span>
-                    <span class="dashboard-value" id="dashIPv6">0</span>
-                </div>
-                <div class="dashboard-item">
-                    <span class="dashboard-label">DoH</span>
-                    <span class="dashboard-value" id="dashDoH">0</span>
-                </div>
-                <div class="dashboard-item">
-                    <span class="dashboard-label">DoT</span>
-                    <span class="dashboard-value" id="dashDoT">0</span>
-                </div>
-                <div class="dashboard-item">
-                    <span class="dashboard-label">AdBlock</span>
-                    <span class="dashboard-value" id="dashAdBlock">0</span>
-                </div>
-                <div class="dashboard-item">
-                    <span class="dashboard-label">Family</span>
-                    <span class="dashboard-value" id="dashFamily">0</span>
-                </div>
-                <div class="dashboard-item">
-                    <span class="dashboard-label">Security</span>
-                    <span class="dashboard-value" id="dashSecurity">0</span>
+                <div class="result-count"><strong id="totalDns">0</strong><span data-i18n="resultsLabel">DNS در دسترس</span></div>
+            </div>
+
+            <div class="search-panel glass-panel">
+                <span class="search-symbol">⌕</span>
+                <input type="search" id="searchInput" autocomplete="off" placeholder="جست‌وجو بر اساس آدرس، نام سرویس یا پروتکل..." aria-label="Search DNS">
+                <kbd>⌕</kbd>
+            </div>
+
+            <div class="filter-toolbar">
+                <div class="filter-heading"><span class="filter-symbol">☷</span><span data-i18n="filterBy">فیلتر بر اساس</span></div>
+                <div class="filter-section" id="filterSection">
+                    <button class="filter-btn active" data-filter="all" type="button" data-i18n="filterAll">همه</button>
+                    <button class="filter-btn" data-filter="Standard" type="button">Standard</button>
+                    <button class="filter-btn" data-filter="AdBlock" type="button">AdBlock</button>
+                    <button class="filter-btn" data-filter="Family" type="button">Family</button>
+                    <button class="filter-btn" data-filter="Security" type="button">Security</button>
+                    <button class="filter-btn" data-filter="Malware" type="button">Malware</button>
+                    <button class="filter-btn" data-filter="Adult Filter" type="button">Adult Filter</button>
+                    <button class="filter-btn" data-filter="Unfiltered" type="button">Unfiltered</button>
+                    <button class="filter-btn" data-filter="FreeShekan" type="button">FreeShekan</button>
+                    <button class="filter-btn" data-filter="Private" type="button">Private</button>
+                    <button class="filter-btn" data-filter="IPv4" type="button">IPv4</button>
+                    <button class="filter-btn" data-filter="IPv6" type="button">IPv6</button>
+                    <button class="filter-btn" data-filter="DoH" type="button">DoH</button>
+                    <button class="filter-btn" data-filter="DoT" type="button">DoT</button>
+                    <button class="filter-btn" data-filter="DNSCrypt" type="button">DNSCrypt</button>
                 </div>
             </div>
-        </div>
-        
-        <div class="filter-section">
-            <button class="filter-btn active" data-filter="all">All</button>
-            <button class="filter-btn" data-filter="Standard">Standard</button>
-            <button class="filter-btn" data-filter="AdBlock">AdBlock</button>
-            <button class="filter-btn" data-filter="Family">Family</button>
-            <button class="filter-btn" data-filter="Security">Security</button>
-            <button class="filter-btn" data-filter="Malware">Malware</button>
-            <button class="filter-btn" data-filter="Adult Filter">Adult Filter</button>
-            <button class="filter-btn" data-filter="Unfiltered">Unfiltered</button>
-            <button class="filter-btn" data-filter="FreeShekan">FreeShekan</button>
-            <button class="filter-btn" data-filter="Private">Private</button>
-            <button class="filter-btn" data-filter="IPv4">IPv4</button>
-            <button class="filter-btn" data-filter="IPv6">IPv6</button>
-            <button class="filter-btn" data-filter="DoH">DoH</button>
-            <button class="filter-btn" data-filter="DoT">DoT</button>
-            <button class="filter-btn" data-filter="DNSCrypt">DNSCrypt</button>
-        </div>
-        
-        <div id="dnsContainer" class="dns-grid"></div>
-        
-        <div class="pagination" id="pagination">
-            <button id="prevPage" disabled>Previous</button>
-            <span id="pageInfo">Page 1 of 1</span>
-            <button id="nextPage" disabled>Next</button>
-        </div>
+
+            <div class="directory-meta">
+                <span id="activeFilterLabel" data-i18n="showingAll">نمایش همه سرویس‌ها</span>
+                <span class="directory-meta-right"><span class="live-dot"></span><span data-i18n="databaseLabel">پایگاه داده Arista</span></span>
+            </div>
+
+            <div id="dnsContainer" class="dns-grid" aria-live="polite"></div>
+
+            <div id="emptyState" class="empty-state glass-panel" style="display:none">
+                <div class="empty-icon">⌕</div>
+                <h3 data-i18n="emptyTitle">موردی پیدا نشد</h3>
+                <p data-i18n="emptyDescription">عبارت جست‌وجو یا فیلتر انتخابی را تغییر بده.</p>
+            </div>
+
+            <nav class="pagination glass-panel" id="pagination" aria-label="Pagination">
+                <button id="prevPage" type="button" disabled><span aria-hidden="true">‹</span><span data-i18n="previous">قبلی</span></button>
+                <span id="pageInfo">صفحه ۱ از ۱</span>
+                <button id="nextPage" type="button" disabled><span data-i18n="next">بعدی</span><span aria-hidden="true">›</span></button>
+            </nav>
+        </section>
     </main>
-    
-    <footer>
-        <a href="https://t.me/aristapanel" target="_blank" class="telegram-btn">
-            Join us on Telegram
-        </a>
+
+    <footer class="site-footer">
+        <a href="https://t.me/aristapanel" target="_blank" rel="noopener noreferrer" class="telegram-link"><span class="telegram-mark">➤</span><span data-i18n="telegram">عضویت در کانال تلگرام</span></a>
+        <p>© <span id="currentYear"></span> Arista DNS Hub <span class="footer-separator">·</span> <span data-i18n="footerNote">ساخته‌شده برای دسترسی ساده‌تر به DNS</span></p>
     </footer>
-    
-    <div id="errorModal" class="modal">
-        <h2>Unable to Load DNS Data</h2>
-        <p>Please check your connection and try again.</p>
-        <button id="retryBtn">Retry</button>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <div id="errorModal" class="error-modal glass-panel" role="alertdialog" aria-modal="true" aria-labelledby="errorTitle">
+        <div class="error-icon">!</div>
+        <h2 id="errorTitle" data-i18n="errorTitle">بارگذاری اطلاعات ناموفق بود</h2>
+        <p data-i18n="errorDescription">اتصال اینترنت را بررسی و دوباره تلاش کن.</p>
+        <button id="retryBtn" type="button" data-i18n="retry">تلاش مجدد</button>
     </div>
-    
-    <div id="emptyState" class="empty-state" style="display: none;">
-        <h2>No DNS Found</h2>
-        <p>Try adjusting your search or filter criteria.</p>
-    </div>
-    
+
     <script src="app.js"></script>
 </body>
 </html>
