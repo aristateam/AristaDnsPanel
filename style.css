@@ -209,3 +209,7 @@ body{background:#fff;color:#17243a}
 .toast{background:rgba(240,250,246,.98);border-color:#ccebdd;color:#147a58;box-shadow:0 14px 40px rgba(34,63,105,.12)}
 .error-modal{background:#fff;border:1px solid #e8edf4;box-shadow:0 18px 50px rgba(34,63,105,.14)}
 .error-modal button{background:#edf5ff;border-color:#d4e6f8;color:#245f98}
+
+.footer-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
+.repository-link{background:#f4f1ff;border-color:#e4dcfb;color:#7053b6}
+.repository-link:hover{background:#ebe5ff;border-color:#d5c8f5}
