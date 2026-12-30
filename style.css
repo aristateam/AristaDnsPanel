@@ -213,3 +213,65 @@ body{background:#fff;color:#17243a}
 .footer-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
 .repository-link{background:#f4f1ff;border-color:#e4dcfb;color:#7053b6}
 .repository-link:hover{background:#ebe5ff;border-color:#d5c8f5}
+
+
+/* Blue page background with crisp white cards and search */
+:root{
+ --bg:#e7f1ff;
+ --panel:#ffffff;
+ --panel-strong:#ffffff;
+ --text:#172b46;
+ --muted:#526984;
+ --subtle:#7187a2;
+ --blue:#2479cf;
+ --purple:#7657c7;
+ --shadow:0 14px 36px rgba(37,82,137,.10);
+}
+html,body{background:#e7f1ff}
+body{
+ background:linear-gradient(145deg,#dcecff 0%,#eaf4ff 48%,#dceaff 100%);
+ color:#172b46;
+}
+.site-header{
+ background:rgba(224,238,255,.92);
+ border-bottom-color:#c8dcf4;
+}
+.ambient{opacity:.12}
+.ambient-one{background:#5ca7f2;opacity:.16}
+.ambient-two{background:#8c9feb;opacity:.10}
+.ambient-three{background:#55c6d0;opacity:.10}
+.glass-panel{
+ background:rgba(255,255,255,.94);
+ border-color:#d6e4f4;
+ box-shadow:0 14px 36px rgba(37,82,137,.09);
+}
+.overview-panel{background:#fff}
+.stat-card,.stat-total{
+ background:#fff;
+ border-color:#e0eaf5;
+}
+.stat-card:hover{background:#f8fbff;border-color:#bdd7f2}
+.stat-number{color:#172b46}
+.search-panel{
+ background:#fff;
+ border:1px solid #dce7f3;
+ box-shadow:0 8px 22px rgba(37,82,137,.06);
+}
+#searchInput{color:#172b46}
+#searchInput::placeholder{color:#8395aa}
+.filter-btn{background:#fff;border-color:#dce7f3;color:#526984}
+.filter-btn.active{background:#eaf3ff;border-color:#a9c9ed;color:#1f5f9e}
+.result-count{background:#fff;border-color:#dce7f3}
+.dns-card{
+ background:#fff;
+ border-color:#dfe9f4;
+ box-shadow:0 10px 26px rgba(37,82,137,.07);
+}
+.dns-card:hover{background:#fff;border-color:#b9d4f0;box-shadow:0 15px 32px rgba(37,82,137,.11)}
+.endpoint-row{background:#f6f9fd;border-color:#e5edf6}
+.pagination{background:rgba(255,255,255,.82);border:1px solid #dce7f3}
+.site-footer{border-top-color:#cbdcf0}
+.empty-state{background:#fff;border:1px solid #dce7f3}
+@media(max-width:760px){
+ body{background:linear-gradient(160deg,#dcecff 0%,#edf5ff 60%,#e2efff 100%)}
+}
