@@ -30,8 +30,8 @@
 
 ### 📦 جمع‌آوری کانفیگ‌ها
 
-<a href="https://github.com/aristapanell-cell/AriataPanel">
-<img src="https://img.shields.io/badge/GitHub-AriataPanel-181717?style=for-the-badge&logo=github&logoColor=white" alt="AriataPanel">
+<a href="https://github.com/aristateam/AristaPanel">
+<img src="https://img.shields.io/badge/GitHub-AristaPanel-181717?style=for-the-badge&logo=github&logoColor=white" alt="AristaPanel">
 </a>
 
 پروژه مربوط به جمع‌آوری، استخراج و پردازش کانفیگ‌ها.
@@ -42,7 +42,7 @@
 
 <div align="center">
 
-<a href="http://aristapanell-cell.github.io/AristaDns/">
+<a href="https://aristateam.github.io/AristaDnsPanel">
 <img src="https://img.shields.io/badge/Arista%20DNS-GitHub%20Pages-181717?style=for-the-badge&logo=github&logoColor=white" alt="Arista DNS GitHub Pages">
 </a>
 
@@ -306,7 +306,7 @@ Arista DNS اطلاعات آماری مختلفی از داده‌های جمع�
 
 نسخه میزبانی‌شده روی GitHub Pages:
 
-<a href="http://aristapanell-cell.github.io/AristaDns/">
+<a href="https://aristateam.github.io/AristaDnsPanel">
 <img src="https://img.shields.io/badge/🌐%20مشاهده%20Arista%20DNS-GitHub%20Pages-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Pages">
 </a>
 
@@ -322,12 +322,12 @@ Arista DNS اطلاعات آماری مختلفی از داده‌های جمع�
 
 ## 📦 پروژه مرتبط
 
-### AriataPanel
+### AristaPanel
 
-بخش جمع‌آوری کانفیگ‌ها در پروژه AriataPanel قرار دارد.
+بخش جمع‌آوری کانفیگ‌ها در پروژه AristaPanel قرار دارد.
 
-<a href="https://github.com/aristapanell-cell/AriataPanel">
-<img src="https://img.shields.io/badge/GitHub-AriataPanel-181717?style=for-the-badge&logo=github&logoColor=white" alt="AriataPanel">
+<a href="https://github.com/aristateam/AristaPanel">
+<img src="https://img.shields.io/badge/GitHub-AristaPanel-181717?style=for-the-badge&logo=github&logoColor=white" alt="AristaPanel">
 </a>
 
 ---
