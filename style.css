@@ -233,6 +233,7 @@ body{background:linear-gradient(145deg,#1d4b78 0%,#163b61 48%,#102f50 100%);back
 .stat-icon{background:#edf5fd;border-color:#d6e7f7;color:#287ed1}
 .stat-total{background:linear-gradient(145deg,#f1f8ff,#fff);border-color:#d5e6f7}
 .directory-heading p{color:#d0dfef}
+.directory-heading h2{color:#fff}
 .result-count{background:#fff;border-color:#dce7f2;color:#526982}
 .search-panel{background:#fff;border:1px solid #dce7f2;box-shadow:0 10px 28px rgba(4,22,43,.13)}
 #searchInput{color:#172b43}#searchInput::placeholder{color:#8292a5}
